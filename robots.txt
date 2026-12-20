@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emelienn.github.io/epairs-website/sitemap.xml

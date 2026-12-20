@@ -1,0 +1,73 @@
+[
+  {
+    "license": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/",
+      "usage": "Иллюстративные стоковые фотографии; не изображения работ, сотрудников или помещения Epairs."
+    },
+    "assets": {
+      "hero": {
+        "files": [
+          "hero-680.webp",
+          "hero-1200.webp"
+        ],
+        "by": "Fotografia Lui Vlad",
+        "source": "https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/",
+        "alt": "Разобранный смартфон и инструменты на синем ремонтном коврике"
+      },
+      "display": {
+        "files": [
+          "display-760.webp"
+        ],
+        "by": "Fotografia Lui Vlad",
+        "source": "https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/",
+        "alt": "Снятая панель смартфона на синем коврике",
+        "modification": "Кадрирование"
+      },
+      "liquid": {
+        "files": [
+          "liquid-760.webp"
+        ],
+        "by": "Vanderlei Longo",
+        "source": "https://www.pexels.com/photo/photo-of-person-holding-wet-smartphone-1826060/",
+        "alt": "Капли воды на экране смартфона"
+      },
+      "charging": {
+        "files": [
+          "charging-760.webp"
+        ],
+        "by": "Kaboompics",
+        "source": "https://www.pexels.com/photo/smartphone-charging-port-and-charger-usb-connector-4195332/",
+        "alt": "Зарядный кабель рядом с разъёмом смартфона"
+      },
+      "workbench": {
+        "files": [
+          "workbench-760.webp"
+        ],
+        "by": "Tima Miroshnichenko",
+        "source": "https://www.pexels.com/photo/man-person-smartphone-desk-6755174/",
+        "alt": "Мастер за столом в мастерской электроники"
+      },
+      "battery": {
+        "files": [
+          "battery-760.webp"
+        ],
+        "by": "Fotografia Lui Vlad",
+        "source": "https://www.pexels.com/photo/smartphone-repair-tools-on-a-workbench-31862953/",
+        "alt": "Снятый аккумулятор и детали смартфона на рабочем коврике",
+        "modification": "Кадрирование"
+      }
+    }
+  },
+  [
+    {
+      "file": "model-iphone-xs-studio.webp",
+      "model": "iPhone XS",
+      "author": "Cullen Steber",
+      "source": "https://commons.wikimedia.org/wiki/File:IPhone_XS.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Техническое перекодирование в WebP; оригинальный кадр и фон сохранены целиком."
+    }
+  ]
+]
