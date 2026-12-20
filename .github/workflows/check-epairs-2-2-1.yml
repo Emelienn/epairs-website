@@ -1,0 +1,102 @@
+name: Check live Epairs 2.2.1
+on:
+  push:
+    branches: ["epairs-transfer-2.2.1"]
+    paths: [".github/workflows/check-epairs-2-2-1.yml"]
+permissions:
+  contents: read
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Compare all live pages and assets with the release commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=f9fb9f51918d175be923bf7b0c82bb3c1b9d7a89
+          git fetch origin refs/heads/epairs-pages-2.2.1
+          test "$(git rev-parse FETCH_HEAD)" = "$target"
+          mkdir expected
+          git archive "$target" | tar -xf - -C expected
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          from time import sleep
+          base = 'https://emelienn.github.io/epairs-website/'
+          root = Path('expected')
+          files = sorted(p for p in root.rglob('*') if p.is_file() and p.name != '.nojekyll')
+          def check(p):
+              rel = p.relative_to(root).as_posix()
+              target = '' if rel == 'index.html' else rel[:-10] if rel.endswith('/index.html') else rel
+              for i in range(2):
+                  try:
+                      try:
+                          resp = urlopen(base + target, timeout=16)
+                      except HTTPError as e:
+                          if rel != '404.html' or e.code != 404: raise
+                          resp = e
+                      with resp:
+                          if resp.geturl() == base + target and resp.read() == p.read_bytes(): return None
+                      reason = 'response differs from release'
+                  except OSError as e:
+                      reason = str(e)
+                  sleep(1)
+              return rel + ': ' + reason
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              errors = [x for x in pool.map(check,files) if x]
+          print('Public files checked:',len(files))
+          if errors: raise SystemExit('\n'.join(errors))
+          print('All public files match the validated release.')
+          PY
+      - name: Check published catalog and request form on mobile Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.52.0
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const {chromium,devices} = require('playwright-core');
+          (async()=>{
+            const base = 'https://emelienn.github.io/epairs-website/';
+            const browser = await chromium.launch({channel:'chrome',headless:true});
+            try {
+              const page = await browser.newPage({...devices['iPhone 13'], reducedMotion:'reduce'});
+              const faults=[];
+              page.on('pageerror', e=>faults.push(e.message));
+              page.on('request', r=>{if(r.method()!=='GET')faults.push('Unexpected request method: '+r.method());});
+              page.setDefaultTimeout(10000);
+              async function visit(path='') { assert.equal((await page.goto(base+path)).status(),200,path); }
+              async function width() { assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow'); }
+              for(const route of ['', 'smartfonov/', 'remont-iphone/', 'smartfonov/honor/', 'smartfonov/samsung/', 'smartfonov/xiaomi/', 'ceny/', 'remont-iphone/iphone-xs/']){
+                await visit(route); await width();
+              }
+              const photo=page.locator('.studio-photo img');
+              await photo.scrollIntoViewIfNeeded();
+              assert(await photo.evaluate(async img=>{await img.decode(); return img.naturalWidth>0;}));
+              await visit('remont-iphone/');
+              await page.locator('[data-filter-search]').fill('айфон13');
+              assert.equal(await page.locator('[data-model]:visible').count(),4);
+              await page.locator('[data-series="iPhone 13"]').click();
+              assert.equal(await page.locator('[data-model]:visible').count(),4);
+              await page.getByRole('link',{name:'iPhone 13',exact:true}).last().click();
+              await page.locator('.price-row').filter({hasText:'Замена аккумулятора'}).getByRole('link',{name:'Уточнить цену'}).click();
+              assert.equal(await page.locator('#wizard-model').inputValue(),'iphone-13');
+              await page.getByRole('button',{name:'Продолжить'}).click();
+              await page.getByRole('button',{name:'К способам связи'}).click();
+              assert.match(await page.locator('#wizard-message').inputValue(),/Услуга: Замена аккумулятора/);
+              await visit('remont-iphone/iphone-13/');
+              await page.locator('.mobile-actions a[href*="#request"]').click();
+              await page.getByRole('button',{name:'Продолжить'}).click();
+              await page.getByRole('button',{name:'К способам связи'}).click();
+              assert.match(await page.locator('#wizard-message').inputValue(),/Услуга: Замена аккумулятора/);
+              assert.deepEqual(faults,[]);
+              console.log('Mobile: home, all catalogs, search and filter, prices, iPhone XS image, iPhone 13 service restored; no submission.');
+            } finally { await browser.close(); }
+          })().catch(e=>{ console.error(e); process.exitCode=1; });
+          JS
