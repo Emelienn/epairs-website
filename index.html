@@ -1,221 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Epairs - Ремонт техники</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="./mobile.css">
-    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <meta name="description" content="Профессиональный ремонт iPhone, Samsung, Xiaomi и Honor. Гарантия на все виды работ. Бесплатная диагностика.">
-    <meta name="keywords" content="ремонт iPhone, ремонт Samsung, ремонт Xiaomi, ремонт Honor, сервисный центр, замена экрана, замена батареи, ремонт после воды">
-    <meta name="author" content="Epairs">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Epairs - Ремонт техники">
-    <meta property="og:description" content="Профессиональный ремонт iPhone, Samsung, Xiaomi и Honor. Гарантия на все виды работ.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://emelienn.github.io/epairs-website">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Epairs",
-      "image": "https://emelienn.github.io/epairs-website/images/logo.png",
-      "description": "Профессиональный ремонт iPhone, Samsung, Xiaomi и Honor. Гарантия на все виды работ.",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ул. Примерная, 123",
-        "addressLocality": "Анапа",
-        "addressRegion": "Краснодарский край",
-        "postalCode": "353440",
-        "addressCountry": "RU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 44.8950,
-        "longitude": 37.3163
-      },
-      "url": "https://emelienn.github.io/epairs-website",
-      "telephone": "+7 (993) 323-49-48",
-      "priceRange": "₽₽",
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
-        "opens": "09:00",
-        "closes": "18:00"
-      }
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epairs · Ремонт телефонов в Анапе</title>
+<meta name="description" content="Ремонт iPhone, Samsung, Xiaomi и Honor в Анапе. Экран, аккумулятор, зарядка и другие неисправности. Позвоните в Epairs, чтобы уточнить цену и срок.">
+<link rel="canonical" href="https://emelienn.github.io/epairs-website/">
+<link rel="icon" href="images/favicon.ico">
+<link rel="stylesheet" href="epairs.css">
+<script src="epairs.js" defer></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">Epairs</div>
-                <nav>
-                    <a href="index.html">Главная</a>
-                    <a href="reviews.html">Отзывы</a>
-                    <a href="contacts.html">Контакты</a>
-                </nav>
-                <div class="phone">
-                    <a href="tel:+79933234948">
-                        <i class="fas fa-phone"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="container">
-            <h1>EPAIRS</h1>
-            <p>Ваш надежный партнер в ремонте!</p>
-        </div>
-    </section>
-
-    <section class="services">
-        <div class="container">
-            <h2>Наши услуги</h2>
-            <div class="services-grid">
-                <a href="iphone.html" class="service-card">
-                    <img src="images/iphone-icon.jpg" alt="iPhone" width="200" height="200">
-                    <h3>iPhone</h3>
-                </a>
-                <a href="samsung.html" class="service-card">
-                    <img src="images/samsung-icon.jpg" alt="Samsung" width="200" height="200">
-                    <h3>Samsung</h3>
-                </a>
-                <a href="xiaomi.html" class="service-card">
-                    <img src="images/xiaomi-icon.jpg" alt="Xiaomi" width="200" height="200">
-                    <h3>Xiaomi</h3>
-                </a>
-                <a href="honor.html" class="service-card">
-                    <img src="images/honor-icon.jpg" alt="Honor" width="200" height="200">
-                    <h3>Honor</h3>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact-form">
-        <h2>Оставить заявку</h2>
-        <p>Заполните форму, и мы свяжемся с вами в ближайшее время</p>
-        <form>
-            <div class="form-group">
-                <input type="text" placeholder="Ваше имя" required>
-            </div>
-            <div class="form-group">
-                <input type="tel" placeholder="Ваш телефон" required>
-            </div>
-            <div class="form-group">
-                <input type="email" placeholder="Ваш email" required>
-            </div>
-            <div class="form-group">
-                <select id="device-brand" required>
-                    <option value="">Выберите устройство</option>
-                    <option value="iphone">Apple</option>
-                    <option value="samsung">Samsung</option>
-                    <option value="xiaomi">Xiaomi</option>
-                    <option value="honor">Honor</option>
-                    <option value="other">Другой</option>
-                </select>
-            </div>
-            <div class="form-group device-model-group" style="display: none;">
-                <select id="device-model" required>
-                    <option value="" disabled selected>Выберите модель</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <select required>
-                    <option value="">Тип ремонта</option>
-                    <option value="screen">Замена экрана</option>
-                    <option value="battery">Замена батареи</option>
-                    <option value="motherboard">Ремонт материнской платы</option>
-                    <option value="other">Другое</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <textarea placeholder="Опишите проблему" required></textarea>
-            </div>
-            <div class="form-group">
-                <label>
-                    <input type="checkbox" required>
-                    Я согласен на обработку персональных данных
-                </label>
-            </div>
-            <button type="submit">Отправить заявку</button>
-        </form>
-    </section>
-
-    <section class="features">
-        <div class="container">
-            <h2>Почему выбирают нас</h2>
-            <div class="features-grid">
-                <div class="feature">
-                    <i class="fas fa-clock"></i>
-                    <h3>Быстрый ремонт</h3>
-                    <p>Большинство ремонтов за 1-2 часа</p>
-                </div>
-                <div class="feature">
-                    <i class="fas fa-shield-alt"></i>
-                    <h3>Гарантия качества</h3>
-                    <p>Гарантия до 90 дней на все работы</p>
-                </div>
-                <div class="feature">
-                    <i class="fas fa-wallet"></i>
-                    <h3>Доступные цены</h3>
-                    <p>Честные цены без скрытых платежей</p>
-                </div>
-                <div class="feature">
-                    <i class="fas fa-mobile-alt"></i>
-                    <h3>Все модели</h3>
-                    <p>Ремонт любых моделей телефонов</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Информация</h3>
-                    <ul>
-                        <li><a href="reviews.html">Отзывы</a></li>
-                        <li><a href="contacts.html">Контакты</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Контакты</h3>
-                    <ul>
-                        <li><a href="tel:+79933234948">+7 (993) 323-49-48</a></li>
-                        <li><a href="mailto:info@emelienn.github.io">info@emelienn.github.io</a></li>
-                        <li>г. Анапа</li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Мы в соцсетях</h3>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-vk"></i></a>
-                        <a href="#"><i class="fab fa-telegram"></i></a>
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Epairs. Все права защищены.</p>
-            </div>
-        </div>
-    </footer>
-    <script src="script.js"></script>
-</body>
-</html>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top wrap">
+<a class="brand" href="./" aria-label="Epairs, главная"><span class="logo" aria-hidden="true">E</span>Epairs<span class="brand-dot">.</span></a>
+<nav aria-label="Основное меню"><a href="#services">Услуги</a><a href="#devices">Устройства</a><a href="contacts.html">Контакты</a></nav>
+<a class="button outlined top-phone" href="tel:+79933234948">Позвонить <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="main-title">
+<div class="intro">
+<p class="eyebrow"><span class="dot"></span> СЕРВИС СМАРТФОНОВ <span class="sep">/</span> АНАПА</p>
+<h1 id="main-title">Сломался<br>телефон<span>.</span><br><em>Разберёмся.</em></h1>
+<p class="lede">Разбит экран, быстро садится батарея или телефон не заряжается? Назовите модель и опишите поломку. Подскажем, с чего начать.</p>
+<div class="actions"><a class="button lime" href="#request">Узнать цену ремонта <span aria-hidden="true">↘</span></a><a class="button outlined" href="tel:+79933234948">+7 (993) 323-49-48</a></div>
+</div>
+<figure class="bench" aria-hidden="true">
+<div class="bench-label"><span>EPAIRS / SERVICE BAY</span><span>01 — ANAPA</span></div>
+<svg viewBox="0 0 480 390" role="presentation">
+<defs><linearGradient id="frame" x2="1" y2="1"><stop stop-color="#7c8680"/><stop offset="1" stop-color="#202822"/></linearGradient><linearGradient id="screen" x2=".95" y2="1"><stop stop-color="#29382e"/><stop offset="1" stop-color="#101914"/></linearGradient><radialGradient id="light"><stop stop-color="#a8f466" stop-opacity=".3"/><stop offset="1" stop-color="#a8f466" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="243" cy="210" rx="190" ry="166" fill="url(#light)"/><g fill="none" stroke="#69816d" stroke-opacity=".5"><circle cx="242" cy="204" r="141" stroke-dasharray="2 7"/><path d="M37 64h38m-19-19v38m345 241h38m-19-19v38M55 223h77m214-46h72"/></g>
+<g transform="translate(239 195) rotate(-23)"><rect x="-84" y="-141" width="172" height="294" rx="30" fill="#060a08" opacity=".8" transform="translate(11 13)"/><rect x="-84" y="-146" width="168" height="292" rx="29" fill="url(#frame)" stroke="#b6c8bc" stroke-width="2"/><rect x="-77" y="-139" width="154" height="278" rx="25" fill="#0c120f"/><rect x="-72" y="-134" width="144" height="268" rx="22" fill="url(#screen)"/><rect x="-22" y="-126" width="44" height="10" rx="5" fill="#0a110c"/><circle cx="0" cy="-2" r="48" fill="none" stroke="#a9f663" stroke-opacity=".28"/><circle cx="0" cy="-2" r="38" fill="none" stroke="#a9f663" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M-17 0l11 12 23-26" fill="none" stroke="#b8ff6d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 121h48" stroke="#adbaa9" opacity=".65" stroke-width="2" stroke-linecap="round"/></g>
+<g fill="#b8ff6d"><circle cx="128" cy="223" r="4"/><circle cx="350" cy="177" r="4"/></g>
+<g font-family="monospace" font-size="12" fill="#aabdb0"><text x="56" y="214">DEVICE</text><text x="363" y="167">DIAGNOSTICS</text></g>
+</svg>
+<figcaption><span class="dot"></span><span>ЭКРАН <b>·</b> АККУМУЛЯТОР <b>·</b> ЗАРЯДКА</span></figcaption>
+</figure>
+</section>
+<section class="wrap block" id="services" aria-labelledby="services-title">
+<p class="eyebrow"><span class="sep">01 /</span> УСЛУГИ</p>
+<h2 id="services-title">Что случилось?</h2>
+<p class="muted">Выберите симптом, чтобы не описывать всё с нуля.</p>
+<div class="services">
+<a class="tile" href="#request" data-issue="Экран или сенсор"><b aria-hidden="true">01</b><strong>Экран или сенсор</strong><span>Трещины, полосы, не реагирует на касания</span><i aria-hidden="true">↗</i></a>
+<a class="tile" href="#request" data-issue="Аккумулятор"><b aria-hidden="true">02</b><strong>Аккумулятор</strong><span>Быстро садится или внезапно выключается</span><i aria-hidden="true">↗</i></a>
+<a class="tile" href="#request" data-issue="Не заряжается"><b aria-hidden="true">03</b><strong>Не заряжается</strong><span>Шатается разъём, не работает зарядка</span><i aria-hidden="true">↗</i></a>
+<a class="tile" href="#request" data-issue="Вода или не включается"><b aria-hidden="true">04</b><strong>Вода или не включается</strong><span>После падения, попадания влаги или без явной причины</span><i aria-hidden="true">↗</i></a>
+</div>
+</section>
+<section class="wrap block" id="devices" aria-labelledby="devices-title">
+<p class="eyebrow"><span class="sep">02 /</span> УСТРОЙСТВА</p><h2 id="devices-title">Найдите свой телефон.</h2>
+<div class="devices">
+<a href="iphone.html">iPhone <span aria-hidden="true">↗</span></a><a href="samsung.html">Samsung <span aria-hidden="true">↗</span></a><a href="xiaomi.html">Xiaomi <span aria-hidden="true">↗</span></a><a href="honor.html">Honor <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+<section class="wrap block" aria-labelledby="steps-title">
+<p class="eyebrow"><span class="sep">03 /</span> КАК НАЧАТЬ</p><h2 id="steps-title">От поломки к ремонту.</h2>
+<ol class="steps"><li><strong>Назовите модель</strong><span>Например, iPhone 13 или Galaxy A54.</span></li><li><strong>Опишите симптом</strong><span>Что не работает и когда это началось.</span></li><li><strong>Уточните цену и срок</strong><span>Договоритесь с мастером, когда привезти телефон.</span></li></ol>
+</section>
+<section class="wrap block" id="request" aria-labelledby="request-title">
+<div class="request-box">
+<div><p class="eyebrow"><span class="sep">04 /</span> СВЯЗЬ С МАСТЕРОМ</p><h2 id="request-title">Узнайте цену<br>своего ремонта.</h2><p class="muted">Соберите сообщение из модели и поломки. Сайт его не отправляет: можно скопировать текст и отправить SMS самостоятельно.</p><a class="button outlined" href="tel:+79933234948">Позвонить мастеру</a></div>
+<form id="request-form">
+<label for="model">Модель телефона</label><input id="model" maxlength="80" placeholder="Например, iPhone 13" required>
+<label for="issue">Что случилось?</label><select id="issue" required><option value="">Выберите симптом</option><option>Экран или сенсор</option><option>Аккумулятор</option><option>Не заряжается</option><option>Вода или не включается</option><option>Другое</option></select>
+<button class="button lime" type="submit">Подготовить сообщение <span aria-hidden="true">↗</span></button>
+<div id="result" hidden><label for="message">Текст для мастера</label><textarea id="message" rows="4" readonly></textarea><div class="actions"><button id="copy" class="button outlined" type="button">Скопировать</button><a class="button outlined" href="sms:+79933234948">Открыть SMS</a></div></div>
+<p class="status" id="status" role="status"></p>
+<noscript><p>Чтобы узнать цену без формы, позвоните по номеру выше.</p></noscript>
+</form>
+</div></section>
+<section class="wrap block faq" aria-labelledby="faq-title"><p class="eyebrow"><span class="sep">05 /</span> ВОПРОСЫ</p><h2 id="faq-title">Перед обращением.</h2>
+<details><summary>Можно узнать цену заранее?</summary><p>Позвоните и назовите модель и симптом. Если неисправность нельзя определить по описанию, мастер уточнит стоимость после осмотра.</p></details>
+<details><summary>Что делать, если телефон намок?</summary><p>Не ставьте его на зарядку. Если можете безопасно выключить, выключите и сообщите мастеру, когда и как попала жидкость.</p></details>
+<details><summary>Что подготовить перед визитом?</summary><p>Если телефон работает и это возможно, сделайте резервную копию. По телефону уточните, нужно ли привезти зарядку или другие аксессуары.</p></details>
+</section>
+</main>
+<footer class="wrap foot"><a href="reviews.html">Отзывы</a><a class="brand" href="./"><span class="logo" aria-hidden="true">E</span>Epairs<span class="brand-dot">.</span></a><span>Ремонт смартфонов · Анапа</span><a href="contacts.html">Контакты</a><a href="tel:+79933234948">+7 (993) 323-49-48</a></footer>
+<a class="mobile-call button lime" href="tel:+79933234948">Позвонить в Epairs <span aria-hidden="true">↗</span></a>
+</body></html>
