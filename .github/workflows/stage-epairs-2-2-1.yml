@@ -1,0 +1,38 @@
+name: Stage verified Epairs 2.2.1 Pages branch
+on:
+  push:
+    branches: ["epairs-transfer-2.2.1"]
+    paths: [".github/workflows/stage-epairs-2-2-1.yml"]
+permissions:
+  contents: write
+jobs:
+  stage-pages-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Verify the approved commit and create the release branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = Emelienn/epairs-website
+          test "$GITHUB_REF" = refs/heads/epairs-transfer-2.2.1
+          base=4d46bca99dde0d51fd2f23bd2f4f828ff86f1431
+          target=f9fb9f51918d175be923bf7b0c82bb3c1b9d7a89
+          dest=refs/heads/epairs-pages-2.2.1
+          bundle=./epairs-2.2.1-release.bundle
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$base"
+          test "$(git ls-remote origin refs/heads/backup/pre-epairs-2.2.1 | cut -f1)" = "$base"
+          echo "365d65263cf563e56b7e0d7693f0522763fbf1e50379c4a1e3235ad021fe5962  $bundle" | sha256sum --check --strict
+          git bundle verify "$bundle"
+          git fetch --no-tags "$bundle" refs/heads/epairs-pages-2.2.1-local
+          test "$(git rev-parse FETCH_HEAD)" = "$target"
+          test "$(git rev-list --parents -n1 "$target")" = "$target $base"
+          test "$(git cat-file -t "$target:index.html")" = blob
+          test "$(git cat-file -t "$target:.nojekyll")" = blob
+          test "$(git cat-file -t "$target:assets/next.js")" = blob
+          existing=$(git ls-remote origin "$dest" | cut -f1)
+          if [ -n "$existing" ]; then test "$existing" = "$target"; exit 0; fi
+          git push origin "$target:$dest"
